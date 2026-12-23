@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickFix Mobiles | Same-day mobile repair</title>
+<meta name="description" content="QuickFix Mobiles repairs screens, batteries, charging ports and software. Open every day, 10 AM to 8 PM.">
+<style>
+/* EDIT ZONE 1: COLOURS AND FONTS */
+:root {
+  --main-color: #1E3A8A;
+  --background-color: #F1F5F9;
+  --accent-color: #C2410C;
+  --text-color: #1F2937;
+  --heading-font: "Trebuchet MS", sans-serif;
+  --body-font: Verdana, sans-serif;
+  --corner: 12px;
+
+  /* EDIT ZONE 2: ANIMATION */
+  --fade-time: 0.8s;
+  --fade-distance: 40px;
+  --hover-time: 0.3s;
+  --hover-lift: -8px;
+}
+
+/* BASIC SETUP */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body {
+  font-family: var(--body-font);
+  color: var(--text-color);
+  background: var(--background-color);
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1, h2, h3 { font-family: var(--heading-font); color: var(--main-color); line-height: 1.2; }
+h2 { font-size: 2rem; margin-bottom: 10px; text-align: center; }
+a { color: var(--main-color); }
+section { padding: 70px 20px; }
+.wrap { max-width: 1000px; margin: 0 auto; }
+.intro { text-align: center; max-width: 600px; margin: 0 auto 35px; }
+.white { background: white; }
+
+/* BUTTONS */
+.button {
+  display: inline-block;
+  background: var(--accent-color);
+  color: white;
+  font-family: var(--heading-font);
+  font-size: 1.05rem;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 14px 28px;
+  border: none;
+  border-radius: var(--corner);
+  cursor: pointer;
+  transition: transform var(--hover-time), box-shadow var(--hover-time);
+}
+.button:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,0.25); }
+
+/* HEADER AND MENU */
+header {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--main-color);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.header-row {
+  max-width: 1000px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+}
+.logo { color: white; font-family: var(--heading-font); font-size: 1.3rem; font-weight: bold; text-decoration: none; }
+.menu-button {
+  display: none; background: none; border: 2px solid white; color: white;
+  font-size: 1.2rem; padding: 4px 12px; border-radius: var(--corner); cursor: pointer;
+}
+nav { display: flex; gap: 18px; flex-wrap: wrap; }
+nav a {
+  color: white; text-decoration: none; font-size: 0.9rem;
+  padding: 4px 0; border-bottom: 2px solid transparent;
+  transition: border-color var(--hover-time);
+}
+nav a:hover { border-bottom-color: var(--accent-color); }
+
+/* HERO */
+.hero { background: var(--main-color); text-align: center; padding: 90px 20px 100px; }
+.hero .emoji { font-size: 4rem; }
+.hero h1 { color: white; font-size: 2.8rem; margin: 15px 0; }
+.hero p { color: white; max-width: 520px; margin: 0 auto 28px; font-size: 1.1rem; }
+.status {
+  display: inline-block; background: white; color: var(--text-color);
+  padding: 6px 16px; border-radius: 50px; font-weight: bold; font-size: 0.9rem; margin-bottom: 18px;
+}
+
+/* CARDS */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; }
+.card {
+  background: white;
+  border-radius: var(--corner);
+  padding: 26px 20px;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  border-top: 5px solid var(--main-color);
+  transition: transform var(--hover-time), box-shadow var(--hover-time);
+}
+.white .card { background: var(--background-color); }
+.card:hover { transform: translateY(var(--hover-lift)); box-shadow: 0 12px 24px rgba(0,0,0,0.15); }
+.card .emoji { font-size: 2.6rem; }
+.card h3 { margin: 10px 0 6px; font-size: 1.15rem; }
+.price { color: var(--accent-color); font-family: var(--heading-font); font-size: 1.4rem; font-weight: bold; }
+.placeholder { font-style: italic; }
+
+/* ABOUT */
+.about-box { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; align-items: center; }
+.about-box .emoji { font-size: 7rem; text-align: center; }
+.about-box h2 { text-align: left; }
+.about-box p { margin-bottom: 12px; }
+
+/* FAQ */
+.faq { max-width: 700px; margin: 0 auto; }
+.faq-item { background: white; border-radius: var(--corner); margin-bottom: 12px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); overflow: hidden; }
+.faq-question {
+  width: 100%; text-align: left; background: none; border: none; cursor: pointer;
+  padding: 18px 20px; font-family: var(--heading-font); font-size: 1.05rem; font-weight: bold;
+  color: var(--main-color); display: flex; justify-content: space-between; gap: 10px;
+}
+.faq-question span { color: var(--accent-color); transition: transform var(--hover-time); }
+.faq-item.open .faq-question span { transform: rotate(45deg); }
+.faq-answer { display: none; padding: 0 20px 18px; }
+.faq-item.open .faq-answer { display: block; }
+
+/* CONTACT */
+.contact-list { list-style: none; text-align: left; }
+.contact-list li { margin-bottom: 8px; }
+.card.left { text-align: left; }
+.card.left h3 { margin-top: 0; }
+
+/* FOOTER */
+footer { background: var(--main-color); color: white; text-align: center; padding: 30px 20px; font-size: 0.9rem; }
+footer a { color: white; }
+footer p { margin-bottom: 6px; }
+
+/* FADE IN ON SCROLL */
+.fade { opacity: 0; transform: translateY(var(--fade-distance)); transition: opacity var(--fade-time), transform var(--fade-time); }
+.fade.show { opacity: 1; transform: translateY(0); }
+
+/* MOBILE */
+@media (max-width: 700px) {
+  section { padding: 50px 16px; }
+  h2 { font-size: 1.6rem; }
+  .hero { padding: 60px 16px 70px; }
+  .hero h1 { font-size: 2rem; }
+  .menu-button { display: block; }
+  nav { display: none; width: 100%; flex-direction: column; gap: 0; margin-top: 10px; }
+  nav.open { display: flex; }
+  nav a { padding: 12px 0; font-size: 1rem; border-bottom: 1px solid rgba(255,255,255,0.2); }
+  .about-box { grid-template-columns: 1fr; }
+  .about-box h2 { text-align: center; }
+  .about-box .emoji { font-size: 5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER WITH MENU -->
+<header>
+  <div class="header-row">
+    <a class="logo" href="#home">📱 QuickFix Mobiles</a>
+    <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+    <nav id="menu">
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#clients">Clients</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. HOME / HERO SECTION -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="emoji">🔧📱</div>
+    <h1>Your phone, fixed the same day</h1>
+    <p>Friendly mobile repair for students and families nearby. Open every day, 10 AM to 8 PM.</p>
+    <div class="status" id="heroStatus">Checking opening hours...</div><br>
+    <a class="button" href="#services">See Our Services</a>
+  </div>
+</section>
+
+<!-- 2. ABOUT US SECTION -->
+<section class="white fade" id="about">
+  <div class="wrap about-box">
+    <div class="emoji">🛠️</div>
+    <div>
+      <h2>About Us</h2>
+      <p>QuickFix Mobiles is a mobile repair shop for students and families in the neighbourhood. Bring your phone in, tell us what is wrong, and we will do our best to hand it back the same day.</p>
+      <p>Our prices are shown clearly on this page, so you know the cost before you visit.</p>
+      <p class="placeholder">Add details here (shop story, owner name, years of experience).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SERVICES SECTION -->
+<section class="fade" id="services">
+  <div class="wrap">
+    <h2>Our Services</h2>
+    <p class="intro">Simple repairs with clear prices.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="emoji">📱</div>
+        <h3>Screen replacement</h3>
+        <p class="price">Rs. 1500</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🔋</div>
+        <h3>Battery change</h3>
+        <p class="price">Rs. 800</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🔌</div>
+        <h3>Charging port repair</h3>
+        <p class="price">Rs. 500</p>
+      </div>
+      <div class="card">
+        <div class="emoji">💾</div>
+        <h3>Software update</h3>
+        <p class="price">Rs. 300</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PROJECTS / PORTFOLIO SECTION -->
+<section class="white fade" id="projects">
+  <div class="wrap">
+    <h2>Projects / Portfolio</h2>
+    <p class="intro">Examples of repairs we have done.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="emoji">🖼️</div>
+        <h3>Project 1</h3>
+        <p class="placeholder">Add details here</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🖼️</div>
+        <h3>Project 2</h3>
+        <p class="placeholder">Add details here</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🖼️</div>
+        <h3>Project 3</h3>
+        <p class="placeholder">Add details here</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. TESTIMONIALS SECTION -->
+<section class="fade" id="testimonials">
+  <div class="wrap">
+    <h2>Testimonials</h2>
+    <p class="intro">What our customers say.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="emoji">💬</div>
+        <h3>Customer name</h3>
+        <p class="placeholder">Add details here</p>
+      </div>
+      <div class="card">
+        <div class="emoji">💬</div>
+        <h3>Customer name</h3>
+        <p class="placeholder">Add details here</p>
+      </div>
+      <div class="card">
+        <div class="emoji">💬</div>
+        <h3>Customer name</h3>
+        <p class="placeholder">Add details here</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CLIENTS / PARTNERS SECTION -->
+<section class="white fade" id="clients">
+  <div class="wrap">
+    <h2>Clients / Partners</h2>
+    <p class="intro">People and businesses we work with.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="emoji">🤝</div>
+        <h3>Client or partner 1</h3>
+        <p class="placeholder">Add details here</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🤝</div>
+        <h3>Client or partner 2</h3>
+        <p class="placeholder">Add details here</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🤝</div>
+        <h3>Client or partner 3</h3>
+        <p class="placeholder">Add details here</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. FAQ SECTION -->
+<section class="fade" id="faq">
+  <div class="wrap">
+    <h2>FAQ</h2>
+    <p class="intro">Click a question to see the answer.</p>
+    <div class="faq">
+      <div class="faq-item">
+        <button class="faq-question">When are you open? <span>+</span></button>
+        <div class="faq-answer">We are open every day, from 10 AM to 8 PM.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">How much does a repair cost? <span>+</span></button>
+        <div class="faq-answer">Screen replacement is Rs. 1500, battery change is Rs. 800, charging port repair is Rs. 500 and a software update is Rs. 300.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Which phone brands do you repair? <span>+</span></button>
+        <div class="faq-answer placeholder">Add details here</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CONTACT US SECTION -->
+<section class="white fade" id="contact">
+  <div class="wrap">
+    <h2>Contact Us</h2>
+    <p class="intro">Visit the shop. No appointment form needed.</p>
+    <div class="cards">
+      <div class="card left">
+        <h3>🕙 Opening hours</h3>
+        <p>Every day, 10 AM to 8 PM</p>
+        <p><strong id="contactStatus">Checking...</strong></p>
+      </div>
+      <div class="card left">
+        <h3>📍 Find us</h3>
+        <ul class="contact-list">
+          <li>Address: <span class="placeholder">Add details here</span></li>
+        </ul>
+      </div>
+      <div class="card left">
+        <h3>📞 Get in touch</h3>
+        <ul class="contact-list">
+          <li>Phone: <span class="placeholder">Add details here</span></li>
+          <li>Email: <span class="placeholder">Add details here</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 9. FOOTER -->
+<footer>
+  <p><strong>📱 QuickFix Mobiles</strong></p>
+  <p>Your phone, fixed the same day. Open every day, 10 AM to 8 PM.</p>
+  <p><a href="#home">Back to top ↑</a></p>
+  <p>&copy; <span id="year"></span> QuickFix Mobiles</p>
+</footer>
+
+<script>
+// EDIT ZONE 3: SETTINGS
+const FADE_START = 0.2;
+const OPEN_HOUR = 10;
+const CLOSE_HOUR = 20;
+
+// OPEN NOW OR CLOSED
+function updateStatus() {
+  const hour = new Date().getHours();
+  const isOpen = hour >= OPEN_HOUR && hour < CLOSE_HOUR;
+  const text = isOpen ? "🟢 Open now" : "🔴 Closed";
+  document.getElementById("heroStatus").textContent = text;
+  document.getElementById("contactStatus").textContent = text;
+}
+updateStatus();
+setInterval(updateStatus, 60000);
+
+// FADE IN SECTIONS ON SCROLL
+const fadeSections = document.querySelectorAll(".fade");
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: FADE_START });
+  fadeSections.forEach(function (section) { observer.observe(section); });
+} else {
+  fadeSections.forEach(function (section) { section.classList.add("show"); });
+}
+
+// FAQ: OPEN AND CLOSE ON CLICK
+document.querySelectorAll(".faq-question").forEach(function (button) {
+  button.addEventListener("click", function () {
+    button.parentElement.classList.toggle("open");
+  });
+});
+
+// MOBILE MENU
+const menu = document.getElementById("menu");
+document.getElementById("menuButton").addEventListener("click", function () {
+  menu.classList.toggle("open");
+});
+menu.querySelectorAll("a").forEach(function (link) {
+  link.addEventListener("click", function () { menu.classList.remove("open"); });
+});
+
+// FOOTER YEAR
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
